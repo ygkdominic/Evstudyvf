@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>경남 카마스터 시크릿 노트 Ep.1 | 아주 쉬운 금융 가이드</title>
+  <style>
+    :root {
+      --primary: #002C5F;
+      --primary-light: #003d7a;
+      --accent: #00AAD2;
+      --accent2: #E63312;
+      --gold: #C8A96E;
+      --light: #F0F4F8;
+      --white: #FFFFFF;
+      --gray: #6B7280;
+      --lightblue: #E8F4FD;
+      --success: #10B981;
+      --warning: #F59E0B;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+      background: var(--light);
+      color: #1a1a2e;
+      font-size: 17px;
+    }
+
+    /* ══════════════════════════════
+       TOP HEADER BAR
+    ══════════════════════════════ */
+    .top-header {
+      background: var(--primary);
+      padding: 0 28px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      box-shadow: 0 2px 12px rgba(0,0,44,0.25);
+    }
+    .top-header-right { display: flex; align-items: center; gap: 8px; }
+    .region-badge {
+      background: rgba(0,212,255,0.15);
+      border: 1px solid rgba(0,212,255,0.4);
+      color: #00D4FF;
+      font-size: 13px; font-weight: 700;
+      padding: 5px 14px; border-radius: 20px; letter-spacing: 0.3px;
+    }
+
+    /* ══════════════════════════════
+       HERO
+    ══════════════════════════════ */
+    .hero {
+      background: linear-gradient(155deg, #001830 0%, var(--primary) 40%, #004080 75%, #005599 100%);
+      padding: 56px 28px 52px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(0,170,210,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(0,212,255,0.08) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), #00D4FF, var(--accent));
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: rgba(255,255,255,0.85);
+      font-size: 14px; font-weight: 600;
+      padding: 7px 20px; border-radius: 30px;
+      margin-bottom: 24px; position: relative; letter-spacing: 0.5px;
+    }
+    .hero-title {
+      font-size: 38px; font-weight: 900; color: var(--white);
+      line-height: 1.25; position: relative; margin-bottom: 18px; letter-spacing: -0.5px;
+    }
+    .hero-title .accent-text {
+      color: #00D4FF; position: relative;
+    }
+    .hero-title .accent-text::after {
+      content: '';
+      position: absolute; bottom: -2px; left: 0; right: 0;
+      height: 3px; background: #00D4FF; border-radius: 2px; opacity: 0.5;
+    }
+    .hero-sub {
+      font-size: 17px; color: rgba(255,255,255,0.72);
+      line-height: 1.75; position: relative;
+      max-width: 520px; margin: 0 auto 30px;
+    }
+    .hero-stats {
+      display: flex; justify-content: center; gap: 28px;
+      position: relative; flex-wrap: wrap;
+    }
+    .hero-stat { text-align: center; }
+    .hero-stat .hs-num {
+      font-size: 30px; font-weight: 900; color: #00D4FF;
+      display: block; line-height: 1; margin-bottom: 5px;
+    }
+    .hero-stat .hs-label { font-size: 13px; color: rgba(255,255,255,0.6); }
+    .hero-divider {
+      width: 1px; background: rgba(255,255,255,0.15);
+      height: 44px; align-self: center;
+    }
+
+    /* ══════════════════════════════
+       NAV TABS  ★ 수정: 가운데 정렬
+    ══════════════════════════════ */
+    nav {
+      background: var(--white);
+      border-bottom: 2px solid #e2e8f0;
+      padding: 0 20px;
+      display: flex;
+      justify-content: center;   /* PC: 가운데 정렬 */
+      flex-wrap: wrap;           /* PC: 탭이 넘치면 줄바꿈 */
+      gap: 2px;
+      position: sticky; top: 52px; z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+    }
+    nav::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      padding: 17px 18px; font-size: 14.5px; font-weight: 700;
+      white-space: nowrap; border: none; background: none;
+      cursor: pointer; color: var(--gray);
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px; transition: all 0.22s;
+      flex-shrink: 0;
+    }
+    .tab-btn:hover { color: var(--primary); }
+    .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+    /* 모바일/태블릿: 탭이 많으면 가로 스크롤 */
+    @media (max-width: 900px) {
+      nav {
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding: 0 12px;
+      }
+      .tab-btn {
+        padding: 13px 13px;
+        font-size: 13px;
+      }
+    }
+
+    /* ══════════════════════════════
+       SECTION BASE
+    ══════════════════════════════ */
+    section {
+      display: none; padding: 32px 22px;
+      max-width: 980px; margin: 0 auto;
+      animation: fadeUp 0.3s ease;
+    }
+    section.active { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .sec-title { font-size: 26px; font-weight: 900; color: var(--primary); margin-bottom: 8px; }
+    .sec-desc  { font-size: 16px; color: var(--gray); margin-bottom: 26px; line-height: 1.75; }
+
+    /* ══════════════════════════════
+       CARD BASE
+    ══════════════════════════════ */
+    .card {
+      background: var(--white); border-radius: 20px; padding: 24px;
+      margin-bottom: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+      border: 1px solid #e2e8f0;
+    }
+    .card-title    { font-size: 19px; font-weight: 800; color: var(--primary); }
+    .card-subtitle { font-size: 14px; color: var(--gray); margin-top: 3px; }
+
+    /* ══════════════════════════════
+       RISK CARDS
+    ══════════════════════════════ */
+    .risk-grid {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 16px; margin-bottom: 26px;
+    }
+    .risk-card {
+      background: var(--white);
+      border: 2px solid #FECACA; border-radius: 18px;
+      padding: 26px 18px; text-align: center;
+      box-shadow: 0 3px 14px rgba(230,51,18,0.07);
+    }
+    .risk-card .risk-icon  { font-size: 40px; margin-bottom: 12px; }
+    .risk-card .risk-title { font-size: 16px; font-weight: 800; color: var(--accent2); margin-bottom: 8px; }
+    .risk-card .risk-desc  { font-size: 14px; color: #6B7280; line-height: 1.65; }
+
+    /* ══════════════════════════════
+       VS WRAP
+    ══════════════════════════════ */
+    .vs-wrap {
+      display: grid; grid-template-columns: 1fr 54px 1fr;
+      gap: 14px; align-items: center; margin-bottom: 26px;
+    }
+    .vs-box { border-radius: 18px; padding: 26px 20px; text-align: center; }
+    .vs-box.old { background: #F3F4F6; border: 2px solid #D1D5DB; }
+    .vs-box.new { background: linear-gradient(135deg,#EFF6FF,#DBEAFE); border: 2px solid var(--accent); }
+    .vs-box .vs-label { font-size: 14px; font-weight: 700; color: var(--gray); margin-bottom: 10px; }
+    .vs-box.new .vs-label { color: var(--accent); }
+    .vs-box .vs-main { font-size: 20px; font-weight: 900; color: var(--primary); line-height: 1.5; }
+    .vs-box .vs-sub  { font-size: 14px; color: var(--gray); margin-top: 10px; line-height: 1.65; }
+    .vs-circle {
+      width: 54px; height: 54px; background: var(--accent2); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-weight: 900; font-size: 16px; margin: 0 auto;
+    }
+
+    /* ══════════════════════════════
+       BENEFIT ROW
+    ══════════════════════════════ */
+    .benefit-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .benefit-item {
+      background: linear-gradient(135deg,#F0FDF4,#DCFCE7);
+      border: 2px solid #86EFAC; border-radius: 16px; padding: 20px;
+      display: flex; align-items: flex-start; gap: 14px;
+    }
+    .benefit-item .bi-icon { font-size: 30px; flex-shrink: 0; }
+    .benefit-item .bi-text strong { display: block; font-size: 16px; font-weight: 800; color: #065F46; margin-bottom: 6px; }
+    .benefit-item .bi-text span   { font-size: 14px; color: #047857; line-height: 1.65; }
+
+    /* ══════════════════════════════
+       KEY MSG
+    ══════════════════════════════ */
+    .key-msg {
+      background: linear-gradient(135deg,#001830,var(--primary));
+      color: white; border-radius: 20px;
+      padding: 30px 26px; text-align: center; margin-top: 22px;
+      box-shadow: 0 6px 24px rgba(0,44,95,0.3);
+    }
+    .key-msg .km-icon  { font-size: 34px; margin-bottom: 12px; }
+    .key-msg .km-title { font-size: 21px; font-weight: 900; color: #00D4FF; margin-bottom: 14px; }
+    .key-msg .km-desc  { font-size: 16px; opacity: 0.92; line-height: 2.0; }
+
+    /* ══════════════════════════════
+       PCP EXPLAINER
+    ══════════════════════════════ */
+    .pcp-explainer {
+      background: linear-gradient(135deg,#0F2451,#003d7a);
+      border-radius: 20px; padding: 28px; margin-top: 26px;
+      color: white; position: relative; overflow: hidden;
+      box-shadow: 0 6px 24px rgba(0,44,95,0.25);
+    }
+    .pcp-explainer::before {
+      content: 'PCP';
+      position: absolute; right: -16px; top: -24px;
+      font-size: 130px; font-weight: 900;
+      color: rgba(255,255,255,0.04); pointer-events: none; line-height: 1;
+    }
+    .pcp-title    { font-size: 20px; font-weight: 900; color: #00D4FF; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+    .pcp-subtitle { font-size: 14px; color: rgba(255,255,255,0.65); margin-bottom: 22px; line-height: 1.65; }
+    .pcp-steps {
+      display: grid; grid-template-columns: 1fr 28px 1fr 28px 1fr;
+      gap: 8px; align-items: center; margin-bottom: 22px;
+    }
+    .pcp-step {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 14px; padding: 16px 10px; text-align: center;
+    }
+    .pcp-step .step-icon  { font-size: 28px; margin-bottom: 8px; }
+    .pcp-step .step-title { font-size: 14px; font-weight: 800; color: #00D4FF; margin-bottom: 5px; }
+    .pcp-step .step-desc  { font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.55; }
+    .pcp-arrow { text-align: center; font-size: 22px; color: rgba(255,255,255,0.35); }
+    .pcp-example {
+      background: rgba(0,212,255,0.1);
+      border: 1px solid rgba(0,212,255,0.28);
+      border-radius: 14px; padding: 18px;
+    }
+    .pcp-example .ex-title { font-size: 15px; font-weight: 800; color: #FFD700; margin-bottom: 12px; }
+    .pcp-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .pcp-c-box { background: rgba(255,255,255,0.06); border-radius: 12px; padding: 14px; }
+    .pcp-c-box .c-label  { font-size: 13px; color: rgba(255,255,255,0.6); margin-bottom: 7px; }
+    .pcp-c-box .c-amount { font-size: 26px; font-weight: 900; }
+    .pcp-c-box .c-amount.red   { color: #FC8181; }
+    .pcp-c-box .c-amount.green { color: #6EE7B7; }
+    .pcp-c-box .c-sub  { font-size: 13px; color: rgba(255,255,255,0.6); margin-top: 6px; line-height: 1.55; }
+    .pcp-c-box .c-note { font-size: 13px; color: #FFD700; margin-top: 7px; font-weight: 700; }
+
+    /* ══════════════════════════════
+       FUNC CARDS
+    ══════════════════════════════ */
+    .func-card {
+      background: var(--white);
+      border-radius: 20px; overflow: hidden;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+      margin-bottom: 20px;
+      border: 1.5px solid #D0DCF0;
+    }
+    .func-card-header {
+      background: var(--primary);
+      padding: 18px 22px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .func-seg-num {
+      width: 34px; height: 34px;
+      background: rgba(255,255,255,0.15);
+      border: 1.5px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 15px; font-weight: 900;
+      flex-shrink: 0;
+    }
+    .func-seg-info { flex: 1; }
+    .func-seg-title { font-size: 17px; font-weight: 800; color: #fff; margin-bottom: 3px; }
+    .func-seg-sub   { font-size: 13px; color: rgba(255,255,255,0.6); }
+    .func-card-body { padding: 20px 22px 22px; }
+    .func-quote {
+      font-size: 15px; color: #374151; font-style: italic;
+      background: #FFFBEB; border-left: 4px solid var(--warning);
+      padding: 12px 16px; border-radius: 0 12px 12px 0;
+      margin-bottom: 18px; line-height: 1.65;
+    }
+    .func-detail-grid {
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;
+    }
+    .func-detail-item { border-radius: 12px; padding: 14px 12px; }
+    .fdi-product { background: var(--primary); }
+    .fdi-product .fdi-label { color: rgba(255,255,255,0.6); }
+    .fdi-product .fdi-value { color: #fff; }
+    .fdi-point { background: #EBF3FB; }
+    .fdi-point .fdi-label { color: var(--primary); }
+    .fdi-point .fdi-value { color: var(--primary); }
+    .fdi-finance { background: #F0F4F8; }
+    .fdi-finance .fdi-label { color: #4B6080; }
+    .fdi-finance .fdi-value { color: #1a1a2e; }
+    .fdi-label { font-size: 12.5px; font-weight: 700; margin-bottom: 7px; }
+    .fdi-value { font-size: 16px; font-weight: 800; line-height: 1.45; }
+    .func-card.case1 { border-left: 5px solid #4A90D9; }
+    .func-card.case2 { border-left: 5px solid #2676C8; }
+    .func-card.case3 { border-left: 5px solid #1A5AA0; }
+
+    /* ★ 추가: case2 핵심 Lever 2줄 표기용 */
+    .fdi-value .fdi-sub { font-size: 13px; font-weight: 600; opacity: 0.8; display: block; margin-top: 3px; }
+
+    .footnote {
+      font-size: 14px; color: var(--gray);
+      padding: 14px 18px; background: #F8FAFC;
+      border-radius: 12px; border-left: 4px solid var(--accent);
+      margin-top: 10px; line-height: 1.8;
+    }
+    .result-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+    .result-badge { border-radius: 16px; padding: 20px; text-align: center; border: 2px solid; }
+    .result-badge .rb-icon  { font-size: 30px; margin-bottom: 8px; }
+    .result-badge .rb-title { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+    .result-badge .rb-desc  { font-size: 14px; line-height: 1.65; }
+    .result-badge.blue  { background: #EFF6FF; border-color: var(--accent); color: #1D4ED8; }
+    .result-badge.green { background: #ECFDF5; border-color: var(--success); color: #065F46; }
+
+    /* ══════════════════════════════
+       TIP BOX
+    ══════════════════════════════ */
+    .tip-box {
+      background: linear-gradient(135deg,#FFFBEB,#FEF3C7);
+      border: 2px solid #FCD34D;
+      border-radius: 16px; padding: 20px 22px; margin-bottom: 22px;
+    }
+    .tip-box .tip-title {
+      font-size: 19px; font-weight: 900; color: #92400E;
+      margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+    }
+    .tip-box ul { padding-left: 20px; }
+    .tip-box ul li { font-size: 16px; color: #78350F; line-height: 1.9; margin-bottom: 2px; }
+
+    /* ══════════════════════════════
+       STRATEGY CARDS
+    ══════════════════════════════ */
+    .strat-card {
+      background: var(--white); border-radius: 20px; padding: 28px;
+      margin-bottom: 18px; border-left: 7px solid var(--accent);
+      box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+    }
+    .strat-card.c-red    { border-left-color: var(--accent2); }
+    .strat-card.c-green  { border-left-color: var(--success); }
+    .strat-card.c-gold   { border-left-color: var(--gold); }
+    .strat-card.c-purple { border-left-color: #8B5CF6; }
+    .strat-card.c-orange { border-left-color: var(--warning); }
+    .strat-header { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; }
+    .strategy-num {
+      width: 44px; height: 44px; background: var(--accent);
+      color: white; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 20px; flex-shrink: 0;
+    }
+    .strat-title    { font-size: 21px; font-weight: 900; color: var(--primary); }
+    .strat-subtitle { font-size: 14px; color: var(--gray); margin-top: 4px; }
+
+    /* ══════════════════════════════
+       PAY PILLS
+    ══════════════════════════════ */
+    .pay-highlight { display: flex; gap: 14px; margin: 0 0 20px; flex-wrap: wrap; }
+    .pay-pill {
+      background: linear-gradient(135deg,var(--primary),#0056B3);
+      color: white; border-radius: 50px;
+      padding: 16px 24px; text-align: center; flex: 1; min-width: 130px;
+    }
+    .pay-pill .pay-amount { font-size: 28px; font-weight: 900; display: block; }
+    .pay-pill .pay-label  { font-size: 13px; opacity: 0.85; margin-top: 2px; }
+    .pay-pill.accent-pill  { background: linear-gradient(135deg,var(--accent),#0088AA); }
+    .pay-pill.success-pill { background: linear-gradient(135deg,var(--success),#059669); }
+
+    /* ══════════════════════════════
+       RATE TABLE
+    ══════════════════════════════ */
+    .rate-table { width: 100%; border-collapse: collapse; font-size: 15px; border-radius: 14px; overflow: hidden; }
+    .rate-table th { background: var(--primary); color: white; padding: 13px 12px; font-weight: 700; text-align: center; }
+    .rate-table td { padding: 13px 12px; text-align: center; border-bottom: 1px solid #f1f5f9; }
+    .rate-table tr:nth-child(even) td { background: #F8FAFC; }
+    .rate-table .up-cell { color: var(--success); font-weight: 800; }
+
+    /* ══════════════════════════════
+       EV COMPARE
+    ══════════════════════════════ */
+    .ev-compare {
+      display: grid; grid-template-columns: 1fr 56px 1fr;
+      gap: 14px; align-items: center; margin: 18px 0;
+    }
+    .ev-box { border-radius: 18px; padding: 22px; text-align: center; border: 2px solid; }
+    .ev-box.ice { background: #F9FAFB; border-color: #D1D5DB; }
+    .ev-box.ev  { background: linear-gradient(135deg,#ECFDF5,#D1FAE5); border-color: var(--success); }
+    .ev-box .ev-car-name { font-size: 16px; font-weight: 800; margin-bottom: 14px; }
+    .ev-box .cost-row { display: flex; justify-content: space-between; font-size: 15px; padding: 6px 0; border-bottom: 1px dashed rgba(0,0,0,0.08); }
+    .ev-box .total-row { display: flex; justify-content: space-between; font-size: 19px; font-weight: 900; margin-top: 12px; padding-top: 12px; }
+    .ev-box.ev .total-row  { color: var(--success); }
+    .ev-box.ice .total-row { color: var(--accent2); }
+    .save-circle {
+      width: 56px; height: 56px; background: var(--success); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 12px; font-weight: 900; text-align: center; line-height: 1.3; margin: 0 auto;
+    }
+
+    /* ══════════════════════════════
+       LEASE GRID
+    ══════════════════════════════ */
+    .lease-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin: 16px 0; }
+    .lease-card {
+      background: linear-gradient(180deg,#001830,var(--primary));
+      border-radius: 18px; padding: 22px; text-align: center; color: white;
+      box-shadow: 0 4px 16px rgba(0,44,95,0.25);
+    }
+    .lease-card .car-name    { font-size: 16px; font-weight: 800; color: #00D4FF; margin-bottom: 8px; }
+    .lease-card .car-price   { font-size: 13px; opacity: 0.65; margin-bottom: 12px; }
+    .lease-card .monthly     { font-size: 28px; font-weight: 900; margin-bottom: 5px; }
+    .lease-card .monthly-sub { font-size: 13px; opacity: 0.7; }
+
+    /* ══════════════════════════════
+       PROMO ROWS
+    ══════════════════════════════ */
+    .promo-row { display: grid; gap: 10px; margin: 16px 0; }
+    .promo-item {
+      border-radius: 14px; padding: 15px 20px;
+      font-size: 15px; line-height: 1.7;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .promo-item .pi-icon { font-size: 20px; flex-shrink: 0; }
+    .promo-item.green-p  { background: #F0FDF4; border: 1.5px solid #86EFAC; }
+    .promo-item.blue-p   { background: #DBEAFE; border: 1.5px solid #93C5FD; }
+    .promo-item.yellow-p { background: #FEF3C7; border: 1.5px solid #FCD34D; }
+    .promo-item.purple-p { background: #F5F3FF; border: 1.5px solid #C4B5FD; }
+
+    /* ══════════════════════════════
+       LEASE TYPE GRID
+    ══════════════════════════════ */
+    .leasetype-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .lt-card { border-radius: 18px; padding: 20px; border: 2px solid; }
+    .lt-card.advantage { background: linear-gradient(135deg,#EFF6FF,#DBEAFE); border-color: var(--accent); }
+    .lt-card.warning   { background: linear-gradient(135deg,#FFF7ED,#FFEDD5); border-color: var(--warning); }
+    .lt-card .lt-title { font-size: 16px; font-weight: 800; margin-bottom: 14px; display: flex; align-items: center; gap: 7px; }
+    .lt-card .lt-item  { display: flex; align-items: flex-start; gap: 9px; margin-bottom: 10px; font-size: 15px; line-height: 1.65; }
+
+    /* ══════════════════════════════
+       GENESIS TABLE
+    ══════════════════════════════ */
+    .genesis-table { width: 100%; border-collapse: collapse; font-size: 15px; border-radius: 16px; overflow: hidden; margin-top: 14px; }
+    .genesis-table th { background: #1a1a2e; color: var(--gold); padding: 15px 10px; font-weight: 800; text-align: center; letter-spacing: 0.4px; }
+    .genesis-table td { padding: 15px 10px; text-align: center; border-bottom: 1px solid #F3F4F6; }
+    .genesis-table tr:nth-child(even) td { background: #FAFAF5; }
+    .genesis-table .old-price { text-decoration: line-through; color: var(--gray); font-size: 14px; }
+    .genesis-table .new-price { font-size: 22px; font-weight: 900; color: #1a1a2e; }
+    .genesis-table .saving    { color: var(--accent2); font-weight: 800; font-size: 15px; }
+
+    /* ══════════════════════════════
+       GENESIS POINTS
+    ══════════════════════════════ */
+    .genesis-point {
+      background: linear-gradient(135deg,#1a1a2e,#2d2d4e);
+      color: white; border-radius: 16px; padding: 20px;
+      border-left: 5px solid var(--gold); margin-bottom: 12px;
+    }
+    .genesis-point .gp-title { font-size: 16px; font-weight: 800; color: var(--gold); margin-bottom: 7px; }
+    .genesis-point .gp-desc  { font-size: 14.5px; opacity: 0.85; line-height: 1.75; }
+
+    /* ══════════════════════════════
+       SERVICE GRID
+    ══════════════════════════════ */
+    .service-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; margin-top: 16px; }
+    .srv-card {
+      background: linear-gradient(135deg,#1a1a2e,#2d2d4e);
+      border-radius: 18px; padding: 22px; color: white; text-align: center;
+      border: 1px solid rgba(200,169,110,0.3);
+    }
+    .srv-card .srv-icon  { font-size: 34px; margin-bottom: 12px; }
+    .srv-card .srv-title { font-size: 16px; font-weight: 800; color: var(--gold); margin-bottom: 9px; }
+    .srv-card .srv-desc  { font-size: 14px; color: rgba(255,255,255,0.75); line-height: 1.65; }
+
+    /* ══════════════════════════════
+       A vs B
+    ══════════════════════════════ */
+    .ab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+    .ab-box { border-radius: 18px; padding: 22px; border: 2px solid; }
+    .ab-box.a-box { background: #F9FAFB; border-color: #D1D5DB; }
+    .ab-box.b-box { background: linear-gradient(135deg,#EFF6FF,#DBEAFE); border-color: var(--accent); }
+    .ab-box .ab-label { font-size: 17px; font-weight: 900; margin-bottom: 14px; display: flex; align-items: center; gap: 9px; }
+    .ab-tag { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 14px; font-weight: 800; }
+    .ab-tag.a { background: #E5E7EB; color: #374151; }
+    .ab-tag.b { background: var(--accent); color: white; }
+    .product-list { list-style: none; }
+    .product-list li { font-size: 15px; padding: 8px 0; border-bottom: 1px solid rgba(0,0,0,0.06); display: flex; align-items: center; gap: 9px; color: #374151; }
+    .product-list li:last-child { border-bottom: none; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .dot-gray { background: #9CA3AF; }
+    .dot-blue { background: var(--accent); }
+    .option-count { margin-top: 16px; padding: 14px; border-radius: 12px; text-align: center; }
+    .option-count .oc-label { font-size: 14px; margin-bottom: 5px; }
+    .option-count .oc-num   { font-size: 32px; font-weight: 900; }
+
+    /* ══════════════════════════════
+       PAY TABLE
+    ══════════════════════════════ */
+    .pay-table { width: 100%; border-collapse: collapse; font-size: 15px; margin-top: 14px; border-radius: 14px; overflow: hidden; }
+    .pay-table th { background: var(--primary); color: white; padding: 13px 10px; font-weight: 700; text-align: center; }
+    .pay-table td { padding: 12px 10px; text-align: center; border-bottom: 1px solid #F3F4F6; }
+    .pay-table tr:nth-child(even) td { background: #F9FAFB; }
+    .pay-table .highlight-cell { background: #DBEAFE !important; color: var(--primary); font-weight: 700; }
+    .pay-table .best-cell  { background: #D1FAE5 !important; color: #065F46; font-weight: 900; }
+    .pay-table .none-cell  { color: #D1D5DB; font-size: 14px; }
+    .pay-table .tip-cell   { background: #FFFBEB !important; font-size: 13px; color: #78350F; font-weight: 600; text-align: left; line-height: 1.6; }
+
+    /* ══════════════════════════════
+       QUICK REF
+    ══════════════════════════════ */
+    .quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .quick-item { background: var(--white); border-radius: 16px; padding: 20px; border: 1px solid #e2e8f0; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+    .quick-item .q-title { font-size: 16px; font-weight: 800; color: var(--primary); margin-bottom: 12px; display: flex; align-items: center; gap: 7px; }
+    .quick-item ul { padding-left: 18px; }
+    .quick-item ul li { font-size: 15px; color: #374151; line-height: 1.85; }
+
+    /* ══════════════════════════════
+       FOOTER
+    ══════════════════════════════ */
+    footer {
+      text-align: center; padding: 28px;
+      color: var(--gray); font-size: 14px;
+      background: var(--white); border-top: 1px solid #E2E8F0; margin-top: 28px;
+    }
+
+    /* ══════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════ */
+    @media (max-width: 660px) {
+      .risk-grid { grid-template-columns: 1fr; }
+      .ab-grid   { grid-template-columns: 1fr; }
+      .benefit-row    { grid-template-columns: 1fr; }
+      .lease-grid     { grid-template-columns: 1fr; }
+      .quick-grid     { grid-template-columns: 1fr; }
+      .service-grid   { grid-template-columns: 1fr; }
+      .leasetype-grid { grid-template-columns: 1fr; }
+      .ev-compare { grid-template-columns: 1fr; }
+      .ev-compare .save-circle { display: none; }
+      .vs-wrap { grid-template-columns: 1fr; }
+      .vs-circle { display: none; }
+      .pcp-steps { grid-template-columns: 1fr; }
+      .pcp-arrow { display: none; }
+      .pcp-compare { grid-template-columns: 1fr; }
+      .func-detail-grid { grid-template-columns: 1fr; }
+      .result-row { grid-template-columns: 1fr; }
+      .hero-title { font-size: 26px; }
+      .hero-stats { gap: 16px; }
+      .top-header { padding: 0 16px; }
+      .pay-highlight { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════ TOP HEADER ══════ -->
+<!-- ★ 수정3: Ep.1 태그 삭제 -->
+<div class="top-header">
+  <div class="top-header-right">
+    <span class="region-badge">현대자동차 경남지역본부</span>
+  </div>
+</div>
+
+<!-- ══════ HERO ══════ -->
+<!-- ★ 수정3: eyebrow에 Ep.1 추가 -->
+<div class="hero">
+  <div class="hero-eyebrow">
+    📓 경남 카마스터 시크릿 노트 Ep.1 &nbsp;—&nbsp; 아주 쉬운 금융 가이드
+  </div>
+  <h1 class="hero-title">
+    자동차 금융으로<br/>
+    <span class="accent-text">판매가 쉬워집니다.</span>
+  </h1>
+  <p class="hero-sub">
+    고객이 망설이는 이유를 금융으로 해결해주세요.
+  </p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="hs-num">6가지</span>
+      <span class="hs-label">금융 상품 옵션</span>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <span class="hs-num">-43만원</span>
+      <span class="hs-label">PCP 활용 시 월 절감</span>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <span class="hs-num">2배</span>
+      <span class="hs-label">재판매 기회 확보</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ NAV ══════ -->
+<nav>
+  <button class="tab-btn active" onclick="showTab('why',this)">📌 왜 필요한가?</button>
+  <button class="tab-btn" onclick="showTab('func',this)">⚙️ 고객별 추천 상품</button>
+  <button class="tab-btn" onclick="showTab('compare',this)">🆚 A vs B 비교</button>
+  <button class="tab-btn" onclick="showTab('s1',this)">① 싼타페 PCP</button>
+  <button class="tab-btn" onclick="showTab('s2',this)">② EV 전환</button>
+  <button class="tab-btn" onclick="showTab('s3',this)">③ EV 리스</button>
+  <button class="tab-btn" onclick="showTab('s4',this)">④ 할부형 리스</button>
+  <button class="tab-btn" onclick="showTab('s5',this)">⑤ 제네시스</button>
+  <button class="tab-btn" onclick="showTab('quick',this)">📋 빠른 참고</button>
+</nav>
+
+<!-- ══════════════════════════════════════════
+     §1  WHY
+══════════════════════════════════════════ -->
+<section id="why" class="active">
+  <p class="sec-title">왜 판매 + 금융이 필요한가?</p>
+  <p class="sec-desc">대면 판매 시장이 직면한 3가지 위기 — 금융이 해답입니다.</p>
+
+  <div class="risk-grid">
+    <div class="risk-card">
+      <div class="risk-icon">💰</div>
+      <div class="risk-title">소비자 지갑이 닫혔다</div>
+      <div class="risk-desc">시장 불확실성으로<br/>소비 심리 위축</div>
+    </div>
+    <div class="risk-card">
+      <div class="risk-icon">📈</div>
+      <div class="risk-title">신차 가격 부담 증가</div>
+      <div class="risk-desc">높아지는 신차 가격으로<br/>구매 결정 지연</div>
+    </div>
+    <div class="risk-card">
+      <div class="risk-icon">📱</div>
+      <div class="risk-title">고객이 더 똑똑해졌다</div>
+      <div class="risk-desc">스마트한 고객이<br/>비대면 시장으로 이탈</div>
+    </div>
+  </div>
+
+  <div class="vs-wrap">
+    <div class="vs-box old">
+      <div class="vs-label">❌ 기존 방식</div>
+      <div class="vs-main">"자동차"만<br/>판매</div>
+      <div class="vs-sub">성능과 우수함만 강조<br/>→ 고객 설득 한계</div>
+    </div>
+    <div class="vs-circle">VS</div>
+    <div class="vs-box new">
+      <div class="vs-label">✅ 권장 방식</div>
+      <div class="vs-main">"자동차 + 금융"<br/>결합 판매</div>
+      <div class="vs-sub">차 사는 방법까지 안내<br/>→ 구매 장벽 ↓↓</div>
+    </div>
+  </div>
+
+  <div class="benefit-row">
+    <div class="benefit-item">
+      <div class="bi-icon">📅</div>
+      <div class="bi-text">
+        <strong>확실한 재판매 기회 확보</strong>
+        <span>PCP·임대 만기 시점마다<br/>재구매로 자동 연결됩니다</span>
+      </div>
+    </div>
+    <div class="benefit-item">
+      <div class="bi-icon">⬇️</div>
+      <div class="bi-text">
+        <strong>획기적 월 납입 부담 DOWN</strong>
+        <span>원리금 균등 대비<br/>최대 수십만 원 절감 가능</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-msg">
+    <div class="km-icon">💪</div>
+    <div class="km-title">금융 상품, 어렵지 않습니다!</div>
+    <div class="km-desc">
+      금융 상품은 복잡한 것이 아니라,<br/>
+      <strong style="color:#FFD700;">여러분의 판매를 도와주는 강력한 도구</strong>입니다.<br/>
+      고객 상황에 맞는 상품 하나만 꺼내도<br/>
+      <strong style="color:#FFD700;">망설이던 고객이 계약서에 서명합니다.</strong><br/>
+      이 가이드와 함께라면, 누구든 쉽게 활용할 수 있습니다 🚀
+    </div>
+  </div>
+
+  <div class="pcp-explainer">
+    <div class="pcp-title">📘 PCP 할부란 무엇인가요?</div>
+    <div class="pcp-subtitle">차량반납 유예할부 — 처음 들으면 낯설지만, 구조는 아주 간단합니다!</div>
+    <div class="pcp-steps">
+      <div class="pcp-step">
+        <div class="step-icon">🚗</div>
+        <div class="step-title">① 계약 & 출고</div>
+        <div class="step-desc">적은 선수금으로<br/>신차 출고</div>
+      </div>
+      <div class="pcp-arrow">→</div>
+      <div class="pcp-step">
+        <div class="step-icon">💳</div>
+        <div class="step-title">② 낮은 월 납입</div>
+        <div class="step-desc">잔가(미래 차값)를<br/>빼고 할부 → 월납 ↓</div>
+      </div>
+      <div class="pcp-arrow">→</div>
+      <div class="pcp-step">
+        <div class="step-icon">🔄</div>
+        <div class="step-title">③ 만기에 선택</div>
+        <div class="step-desc">① 차 반납 → 신차<br/>② 잔가 완납 소유<br/>③ 재할부 연장</div>
+      </div>
+    </div>
+    <div class="pcp-example">
+      <div class="ex-title">💡 실제 예시 — 아이오닉5 (4,710만원 기준)</div>
+      <div class="pcp-compare">
+        <div class="pcp-c-box">
+          <div class="c-label">📌 일반 할부 (60개월 / 4.7%)</div>
+          <div class="c-amount red">월 88만원</div>
+          <div class="c-sub">60개월 동안 동일 납부<br/>만기 후 완전 내 소유</div>
+        </div>
+        <div class="pcp-c-box">
+          <div class="c-label">⭐ PCP 할부 (36개월 / 잔가 60%)</div>
+          <div class="c-amount green">월 45만원</div>
+          <div class="c-sub">잔가 60%는 만기에 처리<br/>그동안 월납 대폭 절감</div>
+          <div class="c-note">→ 매달 43만원 절약!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     §2  고객별 추천 상품
+══════════════════════════════════════════ -->
+<section id="func">
+  <p class="sec-title">고객별 추천 상품</p>
+  <p class="sec-desc">고객 상황별로 맞는 상품을 골라 제안하세요.<br/>당월 판매 + 만기 재판매까지 이어집니다.</p>
+
+  <!-- CASE 1 : 구매가 확실한 고객 (PPT: "어차피 살 고객") -->
+  <div class="func-card case1">
+    <div class="func-card-header">
+      <div class="func-seg-num">1</div>
+      <div class="func-seg-info">
+        <div class="func-seg-title">💼 구매가 확실한 고객</div>
+        <div class="func-seg-sub">현금은 없지만 차는 사야 하는 고객</div>
+      </div>
+    </div>
+    <div class="func-card-body">
+      <div class="func-quote">💬 "차는 사야 되는데 카드 일시불 처리할 현금이 없네……"</div>
+      <div class="func-detail-grid">
+        <div class="func-detail-item fdi-product">
+          <div class="fdi-label">추천 상품</div>
+          <div class="fdi-value">표준형 상품<br/>(원리금 균등)</div>
+        </div>
+        <div class="func-detail-item fdi-point">
+          <div class="fdi-label">핵심 Lever</div>
+          <div class="fdi-value">할부금리</div>
+        </div>
+        <div class="func-detail-item fdi-finance">
+          <div class="fdi-label">금융사</div>
+          <div class="fdi-value">HCS / 카드사</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE 2 : 차 구매를 망설이는 고객 -->
+  <div class="func-card case2">
+    <div class="func-card-header">
+      <div class="func-seg-num">2</div>
+      <div class="func-seg-info">
+        <div class="func-seg-title">🔄 차 구매를 망설이는 고객</div>
+        <div class="func-seg-sub">바꾸고 싶지만 자금 부담이 있는 고객</div>
+      </div>
+    </div>
+    <div class="func-card-body">
+      <div class="func-quote">💬 "차를 바꾸고 싶은데 현재 자금 사정상 가능할까?"</div>
+      <div class="func-detail-grid">
+        <div class="func-detail-item fdi-product">
+          <div class="fdi-label">추천 상품</div>
+          <div class="fdi-value">판매지원형 상품<br/>(PCP / 임대)</div>
+        </div>
+        <div class="func-detail-item fdi-point">
+          <div class="fdi-label">핵심 Lever</div>
+          <div class="fdi-value">다양한 Payment<span class="fdi-sub">잔가 Risk 헤징</span></div>
+        </div>
+        <div class="func-detail-item fdi-finance">
+          <div class="fdi-label">금융사</div>
+          <div class="fdi-value">HCS</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE 3 : 차 구매 생각 없는(없던) 고객 -->
+  <div class="func-card case3">
+    <div class="func-card-header">
+      <div class="func-seg-num">3</div>
+      <div class="func-seg-info">
+        <div class="func-seg-title">✨ 차 구매 생각 없는(없던) 고객</div>
+        <div class="func-seg-sub">조건을 보고 마음이 움직이는 고객</div>
+      </div>
+    </div>
+    <div class="func-card-body">
+      <div class="func-quote">💬 "이 조건이면 공짜로 새 차를 탈 수 있네. 나도 바꿀까?"</div>
+      <div class="func-detail-grid">
+        <div class="func-detail-item fdi-product">
+          <div class="fdi-label">추천 상품</div>
+          <div class="fdi-value">서벤션 판촉 상품<br/>(PCP / 임대)<br/><span style="font-size:13px;font-weight:600;opacity:0.85;">(써벤션 촉진형)</span></div>
+        </div>
+        <div class="func-detail-item fdi-point">
+          <div class="fdi-label">핵심 Lever</div>
+          <div class="fdi-value">극단적 낮은 Payment<span class="fdi-sub">(EV / FCEV)</span></div>
+        </div>
+        <div class="func-detail-item fdi-finance">
+          <div class="fdi-label">금융사</div>
+          <div class="fdi-value">HCS</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footnote">
+    <strong>* 써벤션(Subvention)이란?</strong><br/>
+    제조사(현대자동차)가 금융사(HCS)에 보조금을 지원하여 고객의 금리를 인위적으로 낮추거나 월 납입금을 극단적으로 줄이는 방식입니다.<br/>
+    즉, 현대차가 <strong>"이 차 팔리게 내가 손해 볼게!"</strong>를 통해 고객에게 파격적인 조건을 제공하는 촉진 판매 도구입니다.
+  </div>
+
+  <div class="result-row">
+    <div class="result-badge blue">
+      <div class="rb-icon">📅</div>
+      <div class="rb-title">당월 판매 확대</div>
+      <div class="rb-desc">낮은 월 납입금으로<br/>구매 결정을 앞당깁니다</div>
+    </div>
+    <div class="result-badge green">
+      <div class="rb-icon">🔄</div>
+      <div class="rb-title">만기 재판매 연결</div>
+      <div class="rb-desc">PCP 잔가 보장은 재구매 조건부<br/>검증된 임대 대차주기 평균 <strong>4년</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     §3  A vs B
+     ★ 수정1: PPT 기준으로 G80/아이오닉5 전체 항목 보완
+══════════════════════════════════════════ -->
+<section id="compare">
+  <p class="sec-title">어떤 카마스터의 판매 확률이 높을까?</p>
+  <p class="sec-desc">3월 실제 조건 기준 Payment 비교 — 같은 고객, 다른 결과</p>
+
+  <div class="ab-grid">
+    <div class="ab-box a-box">
+      <div class="ab-label"><span class="ab-tag a">A</span> A 카마스터</div>
+      <ul class="product-list">
+        <li><span class="dot dot-gray"></span>일시불</li>
+        <li><span class="dot dot-gray"></span>표준형 할부 (60개월)</li>
+      </ul>
+      <div class="option-count" style="background:#F3F4F6;">
+        <div class="oc-label" style="color:var(--gray);">제안 가능한 옵션</div>
+        <div class="oc-num" style="color:#9CA3AF;">2가지</div>
+      </div>
+    </div>
+    <div class="ab-box b-box">
+      <div class="ab-label"><span class="ab-tag b">B</span> B 카마스터</div>
+      <ul class="product-list">
+        <li><span class="dot dot-blue"></span>일시불</li>
+        <li><span class="dot dot-blue"></span>단기 무이자 (12개월)</li>
+        <li><span class="dot dot-blue"></span>표준형 할부 (60개월)</li>
+        <li><span class="dot dot-blue"></span>거치형 할부 (12+48개월)</li>
+        <li><span class="dot dot-blue"></span>PCP 할부 (36개월)</li>
+        <li><span class="dot dot-blue"></span>리스 (60개월)</li>
+      </ul>
+      <div class="option-count" style="background:var(--lightblue);">
+        <div class="oc-label" style="color:var(--accent);">제안 가능한 옵션</div>
+        <div class="oc-num" style="color:var(--accent);">6가지</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- G80 비교표 (PPT 슬라이드3 기준 전체 반영) -->
+  <div class="card">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+      <div style="width:48px;height:48px;background:#EFF6FF;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;">🚗</div>
+      <div>
+        <div class="card-title">G80 비교 (차량가 7,000만 / DC 6%)</div>
+        <div class="card-subtitle">할인 후 실 구매가 6,580만원 기준</div>
+      </div>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="pay-table">
+        <thead>
+          <tr>
+            <th>상품</th>
+            <th>A 카마스터</th>
+            <th>B 카마스터</th>
+            <th>특징</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>일시불</td>
+            <td>6,580만</td>
+            <td>6,580만</td>
+            <td>—</td>
+          </tr>
+          <!-- ★ 수정: 단기 무이자 추가 (PPT에 548만 명시) -->
+          <tr>
+            <td>단기 무이자 (12개월)</td>
+            <td class="none-cell">미제안 —</td>
+            <td>548만/월</td>
+            <td>이자 없음</td>
+          </tr>
+          <tr>
+            <td>표준형 할부 60M (4.7%)</td>
+            <td class="highlight-cell">123만/월</td>
+            <td class="highlight-cell">123만/월</td>
+            <td>기준</td>
+          </tr>
+          <tr>
+            <td>거치형 할부 12+48M (5.5%)</td>
+            <td class="none-cell">미제안 —</td>
+            <td>30+153만/월</td>
+            <td class="tip-cell">1년 이자만 납부 → 초기 부담 완화</td>
+          </tr>
+          <!-- ★ 수정: G80 PCP 추가 (PPT에 91만/잔가60% 명시) -->
+          <tr>
+            <td>PCP 할부 36M (잔가 60%)</td>
+            <td class="none-cell">미제안 —</td>
+            <td class="best-cell">91만/월 ⭐</td>
+            <td class="tip-cell">잔가 보장 구조로 낮은 월 납입료<br/>재판매 기회 확보 (3년마다 1대)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 아이오닉5 비교표 (PPT 슬라이드3 기준 전체 반영) -->
+  <div class="card">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+      <div style="width:48px;height:48px;background:#ECFDF5;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;">⚡</div>
+      <div>
+        <div class="card-title">아이오닉5 비교 (차량가 5,700만 / DC 250만)</div>
+        <div class="card-subtitle">할인 후 실 구매가 4,710만원 기준</div>
+      </div>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="pay-table">
+        <thead>
+          <tr>
+            <th>상품</th>
+            <th>A 카마스터</th>
+            <th>B 카마스터</th>
+            <th>특징</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>일시불</td>
+            <td>4,710만</td>
+            <td>4,710만</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>단기 무이자 (12개월)</td>
+            <td class="none-cell">미제안 —</td>
+            <td>393만/월</td>
+            <td>이자 없음</td>
+          </tr>
+          <tr>
+            <td>표준형 할부 60M (4.7%)</td>
+            <td class="highlight-cell">88만/월</td>
+            <td class="highlight-cell">88만/월</td>
+            <td>기준</td>
+          </tr>
+          <tr>
+            <td>거치형 할부 12+48M (5.5%)</td>
+            <td class="none-cell">미제안 —</td>
+            <td>22+110만/월</td>
+            <td class="tip-cell">1년 이자만 납부 → 초기 부담 완화</td>
+          </tr>
+          <tr>
+            <td>PCP 할부 36M (잔가 60%)</td>
+            <td class="none-cell">미제안 —</td>
+            <td class="best-cell">45만/월 ⭐</td>
+            <td class="tip-cell">잔가 보장 구조로 낮은 월 납입료<br/>재판매 기회 확보 (3년마다 1대)</td>
+          </tr>
+          <!-- ★ 수정: 리스 2개 조건 모두 반영 (PPT: 64만/써벤션10%잔가46%, 93만/써벤션12%잔가53%) -->
+          <tr>
+            <td>리스 60M<br/><span style="font-size:13px;color:#6B7280;">(써벤션 10% / 잔가 46%)</span></td>
+            <td class="none-cell">미제안 —</td>
+            <td class="best-cell">64만/월 ⭐</td>
+            <td class="tip-cell">전 기간 잔가 보장 / 감가 걱정 無<br/>초기 부담 Zero (취등록세 등)<br/>할부 대비 높은 재구매율</td>
+          </tr>
+          <tr>
+            <td>리스 60M<br/><span style="font-size:13px;color:#6B7280;">(써벤션 12% / 잔가 53%)</span></td>
+            <td class="none-cell">미제안 —</td>
+            <td class="best-cell">93만/월</td>
+            <td class="tip-cell">전 기간 잔가 보장 / 감가 걱정 無<br/>초기 부담 Zero (취등록세 등)<br/>할부 대비 높은 재구매율</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tip-box" style="margin-top:16px;margin-bottom:0;">
+      <div class="tip-title">💡 다양한 옵션 제안의 힘</div>
+      <ul>
+        <li>PCP: 잔가 60% 보장 → 월 납입 <strong>45만원</strong> (표준 대비 43만원 절감)</li>
+        <li>리스: 취등록세 포함 초기비용 Zero, 재구매율 높음</li>
+        <li>고객 상황에 따라 맞는 옵션 제시 → 거절 명분을 없애세요</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     §4  STRAT 1 — 싼타페 PCP
+══════════════════════════════════════════ -->
+<section id="s1">
+  <div class="strat-card c-red">
+    <div class="strat-header">
+      <div class="strategy-num" style="background:var(--accent2);">1</div>
+      <div>
+        <div class="strat-title">싼타페 차량반납 유예할부 (PCP)</div>
+        <div class="strat-subtitle">한번에 2대 팔기 — 지금 1대 + 만기 후 1대</div>
+      </div>
+    </div>
+    <div class="tip-box">
+      <div class="tip-title">🎯 판매 TIP — 지금 바로 쓰세요!</div>
+      <ul>
+        <li>낮은 월 납입금으로 신차 판매 — 원리금 균등 대비 <strong>-26만원</strong></li>
+        <li>최대 60개월 잔가 보장 — 전월 대비 유예율 상향 (지금이 기회!)</li>
+        <li>만기 시점 차량 반납 → <strong>재판매 기회 자동 확보</strong></li>
+        <li>고객에게: <strong>"1대 계약으로 3년 뒤 새 차도 예약하는 구조입니다"</strong></li>
+      </ul>
+    </div>
+    <div class="pay-highlight">
+      <div class="pay-pill">
+        <span class="pay-amount">₩41만</span>
+        <span class="pay-label">월 납입금</span>
+      </div>
+      <div class="pay-pill accent-pill">
+        <span class="pay-amount">₩1.4만</span>
+        <span class="pay-label">하루 납입금</span>
+      </div>
+      <div class="pay-pill success-pill">
+        <span class="pay-amount">-26만</span>
+        <span class="pay-label">원리금 균등 대비 절감</span>
+      </div>
+    </div>
+    <p style="font-size:14px;color:var(--gray);margin-bottom:18px;line-height:1.7;">
+      * 차량가 3,769만 / 재고할인 200만원 / 금리 5.9% / 선수율 1% / 60M / 유예율 52%
+    </p>
+    <table class="rate-table">
+      <thead>
+        <tr>
+          <th>금리</th>
+          <th>대출기간</th>
+          <th>잔가보장률 (유예율)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="font-weight:700;color:var(--accent);">5.9%</td>
+          <td>24개월</td>
+          <td style="font-weight:700;">67%</td>
+        </tr>
+        <tr>
+          <td style="font-weight:700;color:var(--accent);">5.9%</td>
+          <td>36개월</td>
+          <td class="up-cell">60% → 65% ⬆</td>
+        </tr>
+        <tr>
+          <td style="font-weight:700;color:var(--accent);">5.9%</td>
+          <td>48개월</td>
+          <td class="up-cell">50% → 60% ⬆</td>
+        </tr>
+        <tr>
+          <td style="font-weight:700;color:var(--accent);">5.9%</td>
+          <td>60개월</td>
+          <td class="up-cell">40% → 52% ⬆</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     §5  STRAT 2 — EV 전환
+══════════════════════════════════════════ -->
+<section id="s2">
+  <div class="strat-card c-green">
+    <div class="strat-header">
+      <div class="strategy-num" style="background:var(--success);">2</div>
+      <div>
+        <div class="strat-title">차 구매 생각 없던 고객에게 EV 판매하기</div>
+        <div class="strat-subtitle">내연차 계속 타는 것보다 EV가 더 저렴합니다!</div>
+      </div>
+    </div>
+    <div class="tip-box">
+      <div class="tip-title">🎯 판매 TIP — 지금 바로 쓰세요!</div>
+      <ul>
+        <li><strong>타시던 차 계속 타는 것보다 아이오닉5로 바꾸면 예상 월 유지비 약 9만원 절약 가능!</strong></li>
+        <li>기존 중고차 매각 대금으로 초기비용 151만원 감안해도 <strong>약 2,600만원은 내 통장으로~!</strong></li>
+        <li>"지금 사지 않는 이유"를 역으로 반박할 수 있는 최고의 논리</li>
+        <li>아래 유지비 도표를 직접 보여주며 설명하세요 — <strong>숫자가 설득합니다</strong></li>
+      </ul>
+    </div>
+    <div style="background:linear-gradient(135deg,#ECFDF5,#D1FAE5);border-radius:16px;padding:18px;margin-bottom:18px;text-align:center;">
+      <div style="font-size:17px;font-weight:800;color:#065F46;margin-bottom:6px;">💰 월 유지비 비교</div>
+      <div style="font-size:14px;color:#047857;">21년형 그랜저 캘리그래피 (현 시세 약 2,750만 / 신차 기준 4,133만) vs 25년형 아이오닉5 (보조금 724만원 적용가 약 4,016만)</div>
+    </div>
+    <div class="ev-compare">
+      <div class="ev-box ice">
+        <div class="ev-car-name">🚗 타시던 내연차, 계속 타면?</div>
+        <div class="cost-row"><span>중고차 감가</span><span style="font-weight:700;">31만원</span></div>
+        <div class="cost-row"><span>유류비</span><span style="font-weight:700;">18만원</span></div>
+        <div class="cost-row"><span>기타 유지비</span><span style="font-weight:700;">17만원</span></div>
+        <div class="total-row"><span>예상 월 유지비</span><span>66만원</span></div>
+      </div>
+      <div class="save-circle">월<br/>9만<br/>절약</div>
+      <div class="ev-box ev">
+        <div class="ev-car-name">⚡ 지금 아이오닉5로 바꾸면?</div>
+        <div class="cost-row"><span>월 납입료 (PCP)*</span><span style="font-weight:700;">41만원</span></div>
+        <div class="cost-row"><span>충전비</span><span style="font-weight:700;">7만원</span></div>
+        <div class="cost-row"><span>기타 유지비</span><span style="font-weight:700;">9만원</span></div>
+        <div class="total-row"><span>예상 월 유지비</span><span>57만원</span></div>
+      </div>
+    </div>
+    <p style="font-size:14px;color:var(--gray);margin-top:8px;">* PCP 조건: 36개월 / 금리 2.8% / 잔가 60%</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     §6  STRAT 3 — EV 리스
+══════════════════════════════════════════ -->
+<section id="s3">
+  <div class="strat-card c-purple">
+    <div class="strat-header">
+      <div class="strategy-num" style="background:#8B5CF6;">3</div>
+      <div>
+        <div class="strat-title">초기부담 ZERO! 현대 EV 렌트/리스 프로모션</div>
+        <div class="strat-subtitle">첫 만남은 2% 할인, 다시 만나면 10% 할인!</div>
+      </div>
+    </div>
+    <div class="tip-box">
+      <div class="tip-title">🎯 판매 TIP — 지금 바로 쓰세요!</div>
+      <ul>
+        <li>취등록세 + 자동차세 포함 → <strong>초기 목돈 부담 Zero</strong></li>
+        <li>고가 EV임에도 월 60만원 이하 → 진입 장벽 대폭 낮춤</li>
+        <li>재이용 고객 10% 추가 할인 → <strong>재구매 유도의 가장 강력한 무기</strong></li>
+        <li>보조금 기준: 26년 국고보조금 + 25년 지자체 평균보조금 반영</li>
+      </ul>
+    </div>
+    <div class="lease-grid">
+      <div class="lease-card">
+        <div class="car-name">⚡ 코나 EV</div>
+        <div class="car-price">차량가 4,152만원</div>
+        <div class="monthly">월 58만원~</div>
+        <div class="monthly-sub">이용자명의리스 / 36M / 약정 2만km<br/>일반DC 200만+특별+임대료DC 10%+보조금 723만</div>
+      </div>
+      <div class="lease-card">
+        <div class="car-name">⚡ 아이오닉6</div>
+        <div class="car-price">차량가 4,856만원</div>
+        <div class="monthly">월 59만원~</div>
+        <div class="monthly-sub">이용자명의리스 / 36M / 약정 2만km<br/>일반DC 250만+특별+임대료DC 10%+보조금 924만</div>
+      </div>
+      <div class="lease-card">
+        <div class="car-name">⚡ 아이오닉5</div>
+        <div class="car-price">차량가 4,740만원</div>
+        <div class="monthly">월 53만원~</div>
+        <div class="monthly-sub">이용자명의리스 / 36M / 약정 2만km<br/>일반DC 150만+특별+임대료DC 10%+보조금 798만</div>
+      </div>
+    </div>
+    <div class="promo-row">
+      <div class="promo-item green-p"><span class="pi-icon">🟢</span><span><strong>전 고객 대상</strong> — 특별DC 1% + 임대료 할인 1%</span></div>
+      <div class="promo-item blue-p"><span class="pi-icon">🔵</span><span><strong>현대 승용EV/FCEV HCS 임대/할부 이용고객 재구매 시</strong> — 특별DC 5% + 임대료 할인 5%</span></div>
+      <div class="promo-item yellow-p"><span class="pi-icon">🟡</span><span><strong>내연 → EV 전환 고객</strong> — 특별DC+임대료 할인 2% + 정부보조금 20% 추가 지원 (최대 100만원)</span></div>
+      <div class="promo-item purple-p"><span class="pi-icon">🟣</span><span><strong>청년 EV 첫 구매 대상자</strong> — 특별DC+임대료 할인 2% + 정부보조금 20% 추가 지원</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     §7  STRAT 4 — 할부형 리스 (3월)
+══════════════════════════════════════════ -->
+<section id="s4">
+  <div class="strat-card c-orange">
+    <div class="strat-header">
+      <div class="strategy-num" style="background:var(--warning);">4</div>
+      <div>
+        <div class="strat-title">신용이 낮아 할부 이용 불가 고객에게 차 판매하기</div>
+        <div class="strat-subtitle">한도가 없어 할부를 판매하기 어려운 고객, 그냥 보내실건가요?</div>
+      </div>
+    </div>
+    <div class="tip-box">
+      <div class="tip-title">🎯 판매 TIP — 지금 바로 쓰세요!</div>
+      <ul>
+        <li><strong>할부 심사 탈락 = 판매 포기가 아닙니다!</strong></li>
+        <li>인센티브도 할부보다 높아 영업에도 유리 (0.8% → <strong>1.2%</strong>)</li>
+        <li>초기비용 없이 일반 번호판으로 → 고객 심리적 저항 최소화</li>
+        <li>썬팅·블랙박스 패키지로 추가 가치 제공 → 만족도 UP</li>
+      </ul>
+    </div>
+    <div style="background:linear-gradient(135deg,#FFFBEB,#FEF3C7);border:2px solid #FCD34D;border-radius:16px;padding:22px;margin-bottom:20px;text-align:center;">
+      <div style="font-size:20px;font-weight:900;color:#92400E;margin-bottom:8px;">❓ 할부 심사 탈락 고객, 그냥 보내실 건가요?</div>
+      <div style="font-size:16px;color:#78350F;">할부형 리스라면 판매할 수 있습니다!</div>
+    </div>
+    <div class="leasetype-grid">
+      <div class="lt-card advantage">
+        <div class="lt-title" style="color:#1D4ED8;">✅ 할부형 리스 장점</div>
+        <div class="lt-item"><span>🔓</span><span><strong>할부 대비 심사 완화</strong> — 할부 선수율 30% 필수 고객도 0~10%로 가능 (일부 고객 제외)</span></div>
+        <div class="lt-item"><span>💰</span><span><strong>높은 인센티브</strong> — Inc. 할부 0.8% → 할부형리스 1.2%</span></div>
+        <div class="lt-item"><span>🚗</span><span><strong>일반 번호판</strong> — "하허호" 번호판이 아닌 일반 번호판으로 내 차 같은 느낌~</span></div>
+        <div class="lt-item"><span>🛠️</span><span><strong>판매 지원/편의성</strong> — 썬팅/블랙박스 포함도 가능! 등록 및 탁송 대행까지!</span></div>
+      </div>
+      <div class="lt-card warning">
+        <div class="lt-title" style="color:#92400E;">📋 초기비용 Zero 혜택</div>
+        <div class="lt-item"><span>🏷️</span><span>취등록세 / 자동차세 포함으로 별도 납부 불필요</span></div>
+        <div class="lt-item"><span>🚘</span><span>(단, 이용자 명의는 자동차세 별도 납부)</span></div>
+        <div class="lt-item"><span>✂️</span><span>할부 선수율 30% 필수 고객도 0~10% 가능</span></div>
+        <div class="lt-item"><span>💼</span><span>신용이 낮아 할부 이용이 불가한 고객 대상 판매 가능</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     §8  STRAT 5 — 제네시스
+     ★ 수정1: PPT 기준 수치 전면 교정
+══════════════════════════════════════════ -->
+<section id="s5">
+  <div class="strat-card c-gold">
+    <div class="strat-header">
+      <div class="strategy-num" style="background:linear-gradient(135deg,#1a1a2e,#2d2d4e);border:2px solid var(--gold);color:var(--gold);">5</div>
+      <div>
+        <div class="strat-title">신형(HEV) 제네시스 대기고객에게 제네시스 2대 판매하는 법</div>
+        <div class="strat-subtitle">지금 1대 계약이 2~3년 뒤 재판매를 좌우합니다 &lt;제네시스 파이낸스&gt;</div>
+      </div>
+    </div>
+    <div class="tip-box">
+      <div class="tip-title">🎯 판매 TIP — 지금 바로 쓰세요!</div>
+      <ul>
+        <li>신형 HEV 대기 고객 → <strong>"지금 계약하면 2~3년 뒤 더 유리하게 신형으로"</strong></li>
+        <li>월 65만원부터 제네시스 → 고객의 진입 장벽 심리적 해소</li>
+        <li>1대 판매 = 2~3년 후 1대를 더 파는 구조 → <strong>나의 미래 실적도 보장</strong></li>
+        <li>G-Exchange 설명 시 <strong>중도해지 수수료 없음</strong> 강조 → 결정 장벽 제거</li>
+      </ul>
+    </div>
+
+    <div style="font-size:18px;font-weight:800;color:var(--primary);margin-bottom:14px;">
+      💳 월 납입금 비교 (기존 상품 vs 제네시스 파이낸스 + The Better Choice)
+    </div>
+    <!-- ★ 수정: PPT 슬라이드10 수치 기준으로 전면 교정 -->
+    <div style="overflow-x:auto;">
+      <table class="genesis-table">
+        <thead>
+          <tr>
+            <th>모델</th>
+            <th>차량가</th>
+            <th>기존 상품</th>
+            <th>제네시스 파이낸스<br/>+ The Better Choice</th>
+            <th>총 혜택</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:800;color:var(--gold);">G70</td>
+            <td>4,347만</td>
+            <td><span class="old-price">월 70만원~</span></td>
+            <td><span class="new-price">월 65만원~</span></td>
+            <td><span class="saving">314만원</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:800;color:var(--gold);">G80</td>
+            <td>5,990만</td>
+            <td><span class="old-price">월 95만원~</span></td>
+            <td><span class="new-price">월 85만원~</span></td>
+            <td><span class="saving">597만원</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:800;color:var(--gold);">G90</td>
+            <td>9,760만</td>
+            <td><span class="old-price">월 157만원~</span></td>
+            <td><span class="new-price">월 146만원~</span></td>
+            <td><span class="saving">430만원</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:800;color:var(--gold);">GV70</td>
+            <td>5,400만</td>
+            <td><span class="old-price">월 78만원~</span></td>
+            <td><span class="new-price">월 73만원~</span></td>
+            <td><span class="saving">259만원</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:800;color:var(--gold);">GV80</td>
+            <td>6,895만</td>
+            <td><span class="old-price">월 100만원~</span></td>
+            <td><span class="new-price">월 92만원~</span></td>
+            <td><span class="saving">661만원</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="footnote" style="margin:12px 0 24px;">
+      * 월 납입금 기준: 2026년 2월 1일 예상 금액, 제네시스 리스/렌트의 경우 납입금 할인형 기준 (초기 납입 면제형 선택시 금액 달라질 수 있음)<br/>
+      * 총 혜택 기준: (기존 상품 월 납입금 – 제네시스 파이낸스 &amp; The Better Choice 적용 월 납입금) × 60개월(이용기간)<br/>
+      * 월 납입금 산출 조건: 선수금 없음 / 이용기간 60개월 / 약정 주행거리 20,000km / 차량 반납 조건 / 보험료 별도<br/>
+      * 재구매 프로그램 혜택 할부형리스 상품 불가
+    </div>
+
+    <div style="font-size:18px;font-weight:800;color:var(--primary);margin-bottom:14px;">💎 제네시스 파이낸스 3가지 강점</div>
+    <div class="genesis-point">
+      <div class="gp-title">하나. 언제 없어질지 모릅니다! 대체불가한 가격 경쟁력</div>
+      <div class="gp-desc">
+        현대자동차가 직접 투자하고 만든 임대상품으로, 대체불가한 가격 경쟁력 확보<br/>
+        저렴한 가격은 물론, 총 5가지 맞춤형 서비스까지 제공<br/>
+        <span style="opacity:0.7;font-size:13px;">* Special Price + The Better Choice / Tailored Schedule / G-Exchange / Car-Life / On-site Maintenance</span>
+      </div>
+    </div>
+    <div class="genesis-point">
+      <div class="gp-title">둘. 제네시스 재이용 고객에겐 '더 많이 할인' — The Better Choice</div>
+      <div class="gp-desc">
+        The Better Choice 혜택으로 제네시스 재이용 고객에게 더 많이 할인<br/>
+        신형은 출시 후 1년 뒤가 구매 적기! 지금 제네시스 타다가 2~3년 뒤 재구매가 현명
+      </div>
+    </div>
+    <div class="genesis-point">
+      <div class="gp-title">셋. 타던 차는 반납하면 그만! '중고차 시세 걱정 無'</div>
+      <div class="gp-desc">
+        신차가 출시된다 해도 중도해지 수수료 없이 자유롭게 대차 가능! (G-Exchange 선택 고객 대상)<br/>
+        48개월 계약 시 24개월 후 중도해지 수수료 면제 / 60개월 계약 시 36개월 후 면제
+      </div>
+    </div>
+
+    <div style="font-size:18px;font-weight:800;color:var(--primary);margin:24px 0 14px;">🛎️ 오직 고객의 입장에서 생각한 맞춤형 서비스</div>
+    <div class="service-grid">
+      <div class="srv-card">
+        <div class="srv-icon">📅</div>
+        <div class="srv-title">Tailored Schedule</div>
+        <div class="srv-desc">'만기까지 꾸준히 월납입금 할인' OR '출고 초기 집중 할인' 선택 가능!<br/>납입금 할인형 / 초기 납입 면제형 중 선택</div>
+      </div>
+      <div class="srv-card">
+        <div class="srv-icon">🔄</div>
+        <div class="srv-title">G-Exchange</div>
+        <div class="srv-desc">2년만 타면 새로운 제네시스로 언제든 자유롭게 대차 가능!</div>
+      </div>
+      <div class="srv-card">
+        <div class="srv-icon">🔧</div>
+        <div class="srv-title">On-site Maintenance</div>
+        <div class="srv-desc">맞춤형 방문 서비스로 차량 정비도 간편하게!<br/>바디케어, 휠케어, 운전자케어 제공!</div>
+      </div>
+      <div class="srv-card">
+        <div class="srv-icon">🌟</div>
+        <div class="srv-title">Car-Life</div>
+        <div class="srv-desc">고객별 Needs에 맞는<br/>맞춤형 생활 서비스 제공</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     §9  QUICK REF
+══════════════════════════════════════════ -->
+<section id="quick">
+  <p class="sec-title">📋 빠른 참고 카드</p>
+  <p class="sec-desc">고객 유형별로 어떤 상품을 먼저 꺼낼지 한눈에 확인하세요.</p>
+  <div class="quick-grid">
+    <div class="quick-item">
+      <div class="q-title">💸 현금이 없는 고객</div>
+      <ul>
+        <li>✅ 표준형 할부 (원리금 균등)</li>
+        <li>✅ 단기 무이자 할부</li>
+        <li>✅ 거치형 할부 (초기 부담 완화)</li>
+      </ul>
+    </div>
+    <div class="quick-item">
+      <div class="q-title">🔄 차 바꾸고 싶은 고객</div>
+      <ul>
+        <li>✅ PCP 할부 (낮은 월납입)</li>
+        <li>✅ 리스 (초기비용 Zero)</li>
+        <li>✅ 써벤션 촉진형 상품</li>
+      </ul>
+    </div>
+    <div class="quick-item">
+      <div class="q-title">⚡ EV 관심 고객</div>
+      <ul>
+        <li>✅ 리스/렌트 (취등록세 포함)</li>
+        <li>✅ PCP + EV 유지비 절감 설명</li>
+        <li>✅ 청년/전환 고객 추가 보조금</li>
+      </ul>
+    </div>
+    <div class="quick-item">
+      <div class="q-title">❌ 할부 심사 탈락 고객</div>
+      <ul>
+        <li>✅ 할부형 리스 (심사 완화)</li>
+        <li>✅ 선수율 0~10% 가능</li>
+        <li>✅ 인센티브도 더 높음 (1.2%)</li>
+      </ul>
+    </div>
+    <div class="quick-item">
+      <div class="q-title">👑 제네시스 고객</div>
+      <ul>
+        <li>✅ 제네시스 파이낸스 + The Better Choice</li>
+        <li>✅ G-Exchange 중도대차 수수료 면제</li>
+        <li>✅ 최대 661만원 총혜택 (GV80 기준)</li>
+      </ul>
+    </div>
+    <div class="quick-item">
+      <div class="q-title">📅 구매 망설이는 고객</div>
+      <ul>
+        <li>✅ EV 유지비 절감 비교 제시</li>
+        <li>✅ PCP로 월납입 최소화</li>
+        <li>✅ "지금이 가장 유리한 이유" 강조</li>
+      </ul>
+    </div>
+  </div>
+  <div class="key-msg" style="margin-top:22px;">
+    <div class="km-icon">🚀</div>
+    <div class="km-title">금융 상품은 여러분의 판매를 돕는 도구입니다</div>
+    <div class="km-desc">
+      복잡하게 느껴졌던 금융 상품, 사실 이렇게 쉽습니다.<br/>
+      <strong style="color:#FFD700;">고객의 상황에 맞는 상품 하나</strong>만 꺼내도<br/>
+      망설이던 고객이 계약서에 서명합니다.<br/>
+      이 가이드를 옆에 두고, 오늘도 자신 있게 제안하세요! 💪
+    </div>
+  </div>
+</section>
+
+<!-- ══════ FOOTER ══════ -->
+<footer>
+  본 자료는 <strong>2026년 3월 현대캐피탈 참고용 가이드</strong>를 기반으로 제작된 참고용 자료입니다.<br/>
+  실제 금리·조건은 변동될 수 있으니 최신 현대캐피탈 공지를 반드시 확인하세요.
+</footer>
+
+<script>
+  function showTab(id, btn) {
+    document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
